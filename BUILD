@@ -13,24 +13,11 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
+# Modified by Tenax Motion, 2026: removed the STM32F0 and STM32F4
+# support; only STM32G4 remains.
 
 package(default_visibility = ["//visibility:public"])
-
-platform(
-    name = "stm32f0",
-    constraint_values = [
-        "@platforms//os:none",
-        "//cpu:stm32f0",
-    ],
-)
-
-platform(
-    name = "stm32f4",
-    constraint_values = [
-        "@platforms//os:none",
-        "//cpu:stm32f4",
-    ],
-)
 
 platform(
     name = "stm32g4",

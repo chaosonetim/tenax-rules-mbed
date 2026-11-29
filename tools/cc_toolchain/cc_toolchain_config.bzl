@@ -12,6 +12,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
+# Modified by Tenax Motion, 2026: removed the STM32F0 and STM32F4
+# support; only STM32G4 remains.
 
 load(
     "@bazel_tools//tools/cpp:cc_toolchain_config_lib.bzl",
@@ -565,33 +568,6 @@ def _stm32_impl(ctx):
         ],
     )
 
-    stm32f0_feature = feature(
-        name = "stm32f0",
-        flag_sets = [
-            flag_set(
-                actions = ALL_COMPILE_ACTIONS + ALL_LINK_ACTIONS,
-                flag_groups = [flag_group(flags = [
-                    "-mcpu=cortex-m0",
-                ])],
-            ),
-        ],
-        implies = ["stm32"],
-    )
-
-    stm32f4_feature = feature(
-        name = "stm32f4",
-        flag_sets = [
-            flag_set(
-                actions = ALL_COMPILE_ACTIONS + ALL_LINK_ACTIONS,
-                flag_groups = [flag_group(flags = [
-                    "-mcpu=cortex-m4",
-                    "-mfpu=fpv4-sp-d16",
-                ])],
-            ),
-        ],
-        implies = ["stm32"],
-    )
-
     stm32g4_feature = feature(
         name = "stm32g4",
         flag_sets = [
@@ -616,9 +592,7 @@ def _stm32_impl(ctx):
             "no-canonical-prefixes",
             "novolatileerror",
             "no-type-limits",
-        ] + (["stm32f0"] if ctx.attr.cpu == "stm32f0" else []) + (
-             ["stm32f4"] if ctx.attr.cpu == "stm32f4" else []) + (
-             ["stm32g4"] if ctx.attr.cpu == "stm32g4" else [])
+        ] + (["stm32g4"] if ctx.attr.cpu == "stm32g4" else [])
     )
 
     features = common.values() + [
@@ -632,8 +606,6 @@ def _stm32_impl(ctx):
         stdlib_feature,
         common_feature,
         stm32_feature,
-        stm32f0_feature,
-        stm32f4_feature,
         stm32g4_feature,
         nanospecs_feature,
         nostdlib_feature,
@@ -687,8 +659,6 @@ cc_toolchain_config_stm32 = rule(
     implementation = _stm32_impl,
     attrs = {
         "cpu": attr.string(mandatory = True, values = [
-            "stm32f0",
-            "stm32f4",
             "stm32g4",
         ]),
         "builtin_include_directories": attr.string_list(),

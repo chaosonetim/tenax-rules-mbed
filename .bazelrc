@@ -5,6 +5,6 @@ build --incompatible_enable_cc_toolchain_resolution
 build --compiler=compiler
 build --nostart_end_lib
 
-build:stm32f4 --cpu=stm32f4
-build:stm32f4 --platforms=//:stm32f4
-build:stm32f4 --crosstool_top=//tools/cc_toolchain:toolchain
+build:stm32g4 --cpu=stm32g4
+build:stm32g4 --platforms=//:stm32g4
+build:stm32g4 --crosstool_top=//tools/cc_toolchain:toolchain

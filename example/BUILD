@@ -13,20 +13,16 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
+# Modified by Tenax Motion, 2026: removed the STM32F0 and STM32F4
+# support; only STM32G4 remains.
 
-load("@com_github_ARMmbed_mbed-os//:rules.bzl", "mbed_binary")
 load("@com_github_ARMmbed_mbed-os_g474//:rules.bzl", mbed_g4_binary="mbed_binary")
 
 cc_library(
     name = "common",
     hdrs = ["common.h"],
     srcs = ["common.cc"],
-)
-
-mbed_binary(
-    name = "example1",
-    srcs = ["example1.cc"],
-    deps = [":common"],
 )
 
 mbed_g4_binary(
