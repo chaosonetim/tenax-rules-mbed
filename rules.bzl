@@ -13,6 +13,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
+# Modified by Tenax Motion, 2026: removed the STM32F0 and STM32F4
+# support; only STM32G4 remains.
 
 load("//tools/workspace:default.bzl", "DEFAULT_CONFIG", "add_default_repositories")
 
@@ -20,7 +23,5 @@ def mbed_register(config = DEFAULT_CONFIG):
     add_default_repositories(config=config)
 
     native.register_toolchains(
-        "@com_github_mjbots_rules_mbed//tools/cc_toolchain:cc_toolchain_stm32f0",
-        "@com_github_mjbots_rules_mbed//tools/cc_toolchain:cc_toolchain_stm32f4",
         "@com_github_mjbots_rules_mbed//tools/cc_toolchain:cc_toolchain_stm32g4",
     )

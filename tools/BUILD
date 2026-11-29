@@ -13,14 +13,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
+# Modified by Tenax Motion, 2026: removed the STM32F0 and STM32F4
+# support; only STM32G4 remains.
 
 package(default_visibility = ["//visibility:public"])
 
-environment(name = "k8")
-environment(name = "stm32f4")
-
-environment_group(
-    name = "cpus",
-    environments = [":k8", ":stm32f4"],
-    defaults = [":stm32f4"],
-)

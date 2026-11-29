@@ -8,7 +8,8 @@ supports multiple distinct mbed targets within the same build.
 
 * License: Apache 2.0
 * travis-ci [![Build Status](https://travis-ci.org/mjbots/rules_mbed.svg?branch=master)](https://travis-ci.org/mjbots/rules_mbed)
-* Processors: STM32F0, STM32F4, and STM32G4 family processors
+* Processors: STM32G4 family processors (Tenax Motion keeps only the
+  STM32G474 support; the STM32F0 and STM32F4 support was removed)
 
 ## Usage ##
 
@@ -28,7 +29,7 @@ http_archive(
 
 load("@rules_mbed//:rules.bzl", "mbed_register")
 mbed_register(config = {
-    "mbed_target": "targets/TARGET_STM/TARGET_STM32F4/TARGET_STM32F411xE/TARGET_NUCLEO_F411RE",
+    "mbed_target": "targets/TARGET_STM/TARGET_STM32G4/TARGET_STM32G474xE/TARGET_NUCLEO_G474RE",
     "mbed_config": None,
   }
 )
@@ -49,5 +50,5 @@ And in your bazelrc you can list:
 
 ```
 build --incompatible_enable_cc_toolchain_resolution
-build --platforms=@rules_mbed//:stm32f4
+build --platforms=@rules_mbed//:stm32g4
 ```
